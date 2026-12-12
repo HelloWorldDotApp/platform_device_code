@@ -1,25 +1,15 @@
-// This is a basic Flutter integration test.
-//
-// Since integration tests run in a full Flutter application, they can interact
-// with the host side of a plugin implementation, unlike Dart unit tests.
-//
-// For more information about Flutter integration tests, please see
-// https://flutter.dev/to/integration-testing
-
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-
 import 'package:platform_device_code/platform_device_code.dart';
 
+/// 在应用进程中验证原生插件注册和设备码通道。
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('getPlatformVersion test', (WidgetTester tester) async {
+  testWidgets('原生插件返回平台版本和九位设备码', (tester) async {
     final PlatformDeviceCode plugin = PlatformDeviceCode();
     final String? version = await plugin.getPlatformVersion();
-    // The version string depends on the host platform running the test, so
-    // just assert that some non-empty string is returned.
     expect(version?.isNotEmpty, true);
+    expect(await plugin.getDeviceId(), matches(RegExp(r'^[0-9]{9}$')));
   });
 }
